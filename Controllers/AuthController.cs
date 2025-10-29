@@ -64,7 +64,7 @@ namespace JWT_With_RoleBasedAutho_Demo.Controllers
             var token = new JwtSecurityToken(issuer: _config["Jwt:Issuer"],
                 audience: _config["Jwt:Audience"],
                 claims: userclaims,
-                expires: DateTime.Now.AddMinutes(20),
+                expires: DateTime.Now.AddHours(2),
                 signingCredentials: credentials
                 );
             return new JwtSecurityTokenHandler().WriteToken(token);

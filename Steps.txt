@@ -1,0 +1,63 @@
+﻿Authentication: Who are you?
+Username & Password
+
+Authorization:What  are you allowed to do/view?
+Username & Password
++
+Role/Policy
+
+Types of Authentication:
+1) Cookie Based
+2) Identity Based
+3) JWT (Json Web Token) -- for Webapi
+4) External Providers: Google, Whatsapp, etc
+
+1) Cookie Based Authentication
+ Steps:
+1) Manually Login page
+2) Cookie-based Signin
+3) Protect the controllers using [Authorize] attribute.
+
+
+1) Create a MVC project 
+2) Add Authentication middleware
+Program.cs:
+//Add below AddControllersWithViews();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options => 
+{
+ options.LoginPath = "/Account/Login";
+options.LogoutPath="/Account/Logout";
+    options.AccessDeniedPath="/Account/NotAvailable";
+});
+
+
+//Before app.UseAuthorization();
+
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+3) Create Account Controller
+Login(get and post),Logout(get),NotAvailable(get)
+
+----------------------------------------------------------------------------------------------------
+
+JWT Authentication with role based authorisation in web api core  using EF Core
+
+Json Web Token
+
+
+1) Users can register and login
+2) after successful login a JWT token will be issued to the browser/client 
+which will be validated for every request which comes after it is created.
+3) if token has not expired then the request will be fulfilled, else it will be denied.
+
+1) Create User class in Models
+2) Install all required packages, EFCORE,EFCORE.Tools, EFCore.sqlserver,
+Microsoft.AspNetCore.Authentication.JwtBearer--- version-- 8.0.21
+3) DbContext Class Creation, constructor and dbset of user
+4) appsettings.json  
+5) Program.cs
+6)AuthController
+7)TestController

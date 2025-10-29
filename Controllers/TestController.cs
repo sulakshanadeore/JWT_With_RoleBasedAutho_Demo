@@ -18,14 +18,14 @@ namespace JWT_With_RoleBasedAutho_Demo.Controllers
         [Authorize]
         [HttpGet("user")]
         public IActionResult GetUser() {
-            return Ok($"Hello , {User.Identity.Name}, You are allowed to access this method");
+            return Ok("Hello, You are allowed to access this method");
         
         }
 
         [Authorize(Roles = "Admin")]
         [HttpGet("admin")]
         public IActionResult GetAdmin() {
-            return Ok($"HEllo Admin, this is only for you");
+            return Ok("HEllo Admin, this is only for you");
         
         }
 
